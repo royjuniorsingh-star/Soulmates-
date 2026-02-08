@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 🤍</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #1b1d3a, #2b1d33);
+    font-family: 'Georgia', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    color: #fff;
+  }
+
+  .page {
+    display: none;
+    max-width: 950px;
+    padding: 45px;
+    animation: fadeIn 2s ease;
+  }
+
+  .page.active {
+    display: block;
+  }
+
+  h1 {
+    font-size: 3em;
+    margin-bottom: 30px;
+    color: #ffd6e8;
+    text-shadow: 0 0 25px rgba(255,214,232,0.9);
+  }
+
+  p {
+    font-size: 1.55em;
+    line-height: 2;
+    margin-bottom: 26px;
+    color: #f7e9f2;
+  }
+
+  .btn {
+    margin-top: 40px;
+    padding: 15px 50px;
+    font-size: 1.25em;
+    border: none;
+    border-radius: 45px;
+    background: linear-gradient(135deg, #ffb3c6, #ffc8dd);
+    color: #2b1d33;
+    cursor: pointer;
+    box-shadow: 0 0 35px rgba(255,179,198,0.7);
+    transition: transform 0.3s;
+  }
+
+  .btn:hover {
+    transform: scale(1.12);
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 1.8em;
+    animation: floatUp 9s linear forwards;
+    opacity: 0.8;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(110vh); opacity: 0; }
+    to { transform: translateY(-140px); opacity: 1; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <h1>Ridene nour 🤍</h1>
+  <p>
+    I just wanted to tell you something  
+    from my heart.
+  </p>
+
+  <p>
+    You mean more to me than words  
+    can ever explain.
+  </p>
+
+  <button class="btn" onclick="next()">Continue 🫶</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <h1>My truth ✨</h1>
+  <p>
+    I love you so much.
+  </p>
+
+  <p>
+    Not just for who you are on good days,  
+    but for who you are always.
+  </p>
+
+  <p>
+    You make life feel warmer, calmer,  
+    and more meaningful.
+  </p>
+
+  <button class="btn" onclick="next()">One more 🤍</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <h1>Forever ♾️</h1>
+
+  <p>
+    I am yours forever and always.
+  </p>
+
+  <p>
+    We will get through every challenge  
+    that comes in our journey —  
+    together.
+  </p>
+
+  <p>
+    In 5 years, we will be living together.
+  </p>
+
+  <p>
+    After my university and accounting license,  
+    I’ll be able to work anywhere —  
+    and I will move to be with you.
+  </p>
+
+  <p>
+    While you’re becoming an engineer in France  
+    (which you will),  
+    I’ll be right there by your side.
+  </p>
+
+  <p>
+    We are forever.  
+    We are soulmates.
+  </p>
+
+  <p style="font-size:1.8em;">
+    I love you from the bottom of my heart 🤍<br>
+    mwahhhhh 🥹🥹❤️♾️🫶🏽
+  </p>
+</div>
+
+<script>
+  let current = 0;
+  const pages = document.querySelectorAll('.page');
+
+  function next() {
+    pages[current].classList.remove('active');
+    current++;
+    pages[current].classList.add('active');
+    hearts();
+  }
+
+  function hearts() {
+    const icons = ["🤍","💗","💖","🫶","✨","♾️"];
+    for (let i = 0; i < 12; i++) {
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = icons[Math.floor(Math.random() * icons.length)];
+      h.style.left = Math.random() * window.innerWidth + "px";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 9000);
+    }
+  }
+
+  setInterval(hearts, 2600);
+</script>
+
+</body>
+</html>
